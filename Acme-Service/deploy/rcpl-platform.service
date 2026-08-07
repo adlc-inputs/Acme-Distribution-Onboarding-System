@@ -1,0 +1,21 @@
+[Unit]
+Description=RCPL Partner Platform backend
+After=network.target
+
+[Service]
+Type=simple
+# Adjust to wherever the jar actually lands after a deploy on this box.
+WorkingDirectory=/opt/rcpl-platform
+ExecStart=/usr/bin/java -jar /opt/rcpl-platform/rcpl-platform-0.1.0.jar
+
+# Secrets live ONLY here, on the server — never in git, never in this unit file.
+# See deploy/README.md for how to create it.
+EnvironmentFile=/etc/rcpl-platform/servicenow.env
+
+Restart=on-failure
+RestartSec=5
+User=rcpl
+# `sudo useradd -r -s /usr/sbin/nologin rcpl` once, if this user doesn't exist yet.
+
+[Install]
+WantedBy=multi-user.target
