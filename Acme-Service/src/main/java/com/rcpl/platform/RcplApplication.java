@@ -5,7 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
- * RCPL Partner Platform — legacy (non-agentic) Spring Boot backend.
+ * RCPL— legacy (non-agentic) Spring Boot backend.
  *
  * <p>System of record over Oracle for the Partner Platform. No LLMs, no agents,
  * no copilot: all scoring/routing/gating is deterministic Java and every
